@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!-- Define o tipo do documento como HTML5, instrui o navegador a interpretar o arquivo corretamente -->
+
+<html lang="pt-br">
+<!-- Abre a tag raiz do HTML. lang="pt-br" diz pro navegador que o idioma é português brasileiro
+     (ajuda em acessibilidade e SEO) -->
+
+<head>
+<!-- Seção invisível da página — contém configurações, metadados e imports -->
+
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres como UTF-8
+         Sem isso, acentos como ã, é, ç apareceriam quebrados na tela -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Controla como a página se comporta em dispositivos móveis
+         width=device-width → a largura da página iguala a largura da tela do dispositivo
+         initial-scale=1.0 → sem zoom inicial -->
+
+    <title>Car Sellection</title>
+    <!-- Texto que aparece na aba do navegador -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Abre a conexão com o servidor do Google Fonts antecipadamente
+         Melhora a velocidade de carregamento das fontes -->
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Abre conexão com o servidor de arquivos estáticos do Google Fonts
+         crossorigin é necessário porque é um domínio diferente -->
+
+    <link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Importa duas fontes do Google Fonts:
+         League Gothic → fonte usada nos títulos grandes (911 Turbo, Ferrari, etc)
+         Poppins (pesos 300 até 700) → fonte usada nos textos do corpo
+         display=swap → enquanto a fonte carrega, usa uma fonte padrão (evita texto invisível) -->
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Importa o arquivo de estilos CSS externo
+         Tudo que define cores, tamanhos, animações e layout vem daqui -->
+
+</head>
+
+<body>
+<!-- Tudo que está aqui aparece visualmente na página -->
+
+    <header>
+    <!-- Cabeçalho da página — contém logo e navegação
+         No CSS está com position: fixed, ou seja, fica fixo no topo mesmo ao rolar a página -->
+
+        <img src="./img/o logo.png" alt="logo">
+        <!-- Exibe a imagem do logo
+             src → caminho da imagem dentro da pasta img/
+             alt → texto alternativo lido por leitores de tela e exibido se a imagem não carregar -->
+
+        <nav>
+        <!-- Tag semântica de navegação — indica pro navegador que esse bloco é um menu -->
+
+            <ul>
+            <!-- Lista não ordenada — agrupa os itens do menu -->
+
+                <li>Home</li>
+                <!-- Item do menu: Home -->
+
+                <li>Carros</li>
+                <!-- Item do menu: Carros -->
+
+                <li>Fale Conosco</li>
+                <!-- Item do menu: Fale Conosco -->
+
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container">
+    <!-- Seção principal da página — ocupa 100vh (toda a altura da tela)
+         A classe container é usada no JS para encontrar os itens do carousel -->
+
+        <div class="list">
+        <!-- Wrapper que agrupa todos os cards de carros
+             No CSS tem position: relative para os itens filhos se posicionarem dentro dele -->
+
+            <div class="item active">
+            <!-- Card do primeiro carro (Porsche)
+                 A classe item define o estilo base de cada card
+                 A classe active define qual card está VISÍVEL — o JS adiciona e remove essa classe -->
+
+                <div class="car-img">
+                <!-- Wrapper da imagem do carro
+                     No CSS fica posicionado no centro vertical com transform: translateY(-50%) -->
+
+                    <img src="./img/carro1.png" alt="imagem carro1">
+                    <!-- Imagem do carro 1 (Porsche)
+                         Quando o item tem .active, essa imagem rotaciona -20deg via CSS -->
+
+                </div>
+
+                <div class="conteudo">
+                <!-- Wrapper do texto do card — fica posicionado à direita da tela -->
+
+                    <p class="carro-informação">There is no substitute</p>
+                    <!-- Subtítulo/tag do carro — aparece acima do nome
+                         Entra com animação de translateX vindo da direita -->
+
+                    <h2>911 Turbo</h2>
+                    <!-- Nome do carro em destaque — usa a fonte League Gothic em 8em
+                         É o elemento mais visualmente impactante do card -->
+
+                    <p class="descrição">
+                        A Porsche é uma renomada fabricante alemã de carros esportivos de luxo, fundada em 1931, sinônimo de alto desempenho, design icônico (como o 911), engenharia de ponta, exclusividade e sucesso nas pistas.
+                    </p>
+                    <!-- Descrição do carro — texto menor, cor cinza claro (#d9d9d9)
+                         Entra com animação depois do h2, com transition-delay maior -->
+
+                    <button class="informação">Saiba Mais</button>
+                    <!-- Botão de ação — último elemento a entrar na animação (delay maior)
+                         No CSS tem fundo verde-limão (#beff1b) e borda roxa -->
+
+                </div>
+            </div>
+            <!-- Fim do card 1 -->
+
+            <div class="item">
+            <!-- Card do segundo carro (Ferrari) — sem .active, ou seja, invisível e fora da tela
+             O JS vai adicionar .active quando o usuário navegar até ele -->
+
+                <div class="car-img">
+                    <img src="./img/carro2.png" alt="imagem carro2">
+                </div>
+
+                <div class="conteudo">
+                    <p class="carro-informação">A versatilidade do desempenho.</p>
+                    <h2>Ferrari</h2>
+                    <p class="descrição">
+                        A Ferrari é uma lendária fabricante italiana de carros esportivos de alto desempenho, fundada em 1939, conhecida pelo seu design arrojado, motores potentes e história vitoriosa na Fórmula 1.
+                    </p>
+                    <button class="informação">Saiba Mais</button>
+                </div>
+            </div>
+            <!-- Fim do card 2 -->
+
+            <div class="item">
+            <!-- Card do terceiro carro (Lamborghini) — também começa invisível -->
+
+                <div class="car-img">
+                    <img src="./img/carro3.png" alt="imagem carro3">
+                </div>
+
+                <div class="conteudo">
+                    <p class="carro-informação">Baby Lambo</p>
+                    <h2>Lamborghini</h2>
+                    <p class="descrição">
+                        A Lamborghini é uma exclusiva fabricante italiana de supercars, fundada em 1963, famosa pelos seus designs futuristas, motores V10 e V12 brutais e pelo som inconfundível que ecoa nas pistas do mundo todo.
+                    </p>
+                    <button class="informação">Saiba Mais</button>
+                </div>
+            </div>
+            <!-- Fim do card 3 -->
+
+        </div>
+        <!-- Fim da .list -->
+
+        <div class="arrows">
+        <!-- Wrapper dos dois botões de navegação (setas)
+             No CSS fica centralizado horizontalmente e posicionado no meio vertical da seção -->
+
+            <button id="prev"><img src="./img/maior.png" alt="seta"></button>
+            <!-- Botão de voltar (seta esquerda)
+                 O id="prev" é usado pelo JS para detectar o clique e ir pro card anterior
+                 A imagem é espelhada via CSS com transform: scale(-1) -->
+
+            <button id="next"><img src="./img/maior - Copia.png" alt="seta"></button>
+            <!-- Botão de avançar (seta direita)
+                 O id="next" é usado pelo JS para detectar o clique e ir pro próximo card -->
+
+        </div>
+
+        <div class="indicators">
+        <!-- Wrapper dos indicadores de posição do carousel
+             Fica no canto inferior esquerdo da seção -->
+
+            <div class="number">01</div>
+            <!-- Número do slide atual exibido em tamanho grande (5em)
+                 O JS atualiza esse texto dinamicamente: "01", "02", "03" -->
+
+            <ul>
+            <!-- Lista dos dots (bolinhas/barras) indicadoras -->
+
+                <li class="active"></li>
+                <!-- Dot do slide 1 — começa com .active (cor branca)
+                     O JS move o .active entre os dots conforme o card muda -->
+
+                <li></li>
+                <!-- Dot do slide 2 — cor verde-limão quando inativo -->
+
+                <li></li>
+                <!-- Dot do slide 3 — cor verde-limão quando inativo -->
+
+            </ul>
+        </div>
+        <!-- Fim dos indicators -->
+
+    </section>
+    <!-- Fim da section principal -->
+
+    <script src="./scripts.js"></script>
+    <!-- Importa o arquivo JavaScript externo
+         Fica no final do body para garantir que todo o HTML já foi carregado
+         antes do JS tentar encontrar os elementos na página -->
+
+</body>
+</html>

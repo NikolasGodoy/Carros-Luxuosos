@@ -1,0 +1,377 @@
+* {
+    /* Seletor universal — aplica essas regras em TODOS os elementos da página */
+    margin: 0;
+    /* Remove o espaço externo padrão de todos os elementos
+       Sem isso, o navegador adiciona margens automáticas em tags como h2, p, body */
+    padding: 0;
+    /* Remove o espaço interno padrão de todos os elementos */
+    box-sizing: border-box;
+    /* Muda o modelo de caixa: padding e border passam a fazer parte da largura total
+       Sem isso, um elemento de 100px com padding ficaria maior que 100px */
+    list-style: none;
+    /* Remove os marcadores (bolinhas/números) das listas ul e ol */
+    font-family: 'Poppins', sans-serif;
+    /* Define Poppins como fonte padrão de toda a página
+       sans-serif é o fallback caso a fonte não carregue */
+}
+
+body {
+    background-color: black;
+    /* Fundo preto no body — aparece nos momentos onde a section não cobre a tela */
+    color: #fff;
+    /* Define a cor do texto como branco para todo o site por padrão */
+    font-size: 16px;
+    /* Tamanho base da fonte — todos os valores em em são relativos a esse valor
+       Ex: 8em no h2 = 8 × 16px = 128px */
+    overflow: hidden;
+    /* Esconde qualquer conteúdo que vaze fora da tela
+       Essencial pro carousel: os cards que estão fora da tela (translateX(100vw))
+       não geram barra de scroll horizontal */
+}
+
+header {
+    position: fixed;
+    /* O header fica fixo no topo — não rola junto com a página */
+    width: 80vw;
+    /* Ocupa 80% da largura da viewport (tela) */
+    left: 50%;
+    /* Começa no centro da tela... */
+    transform: translateX(-50%);
+    /* ...e volta 50% do próprio tamanho pra esquerda — resultado: centralizado */
+    display: grid;
+    /* Ativa o layout Grid para organizar logo e nav lado a lado */
+    align-items: center;
+    /* Alinha logo e nav verticalmente ao centro */
+    grid-template-columns: 1fr 600px;
+    /* Divide o header em 2 colunas:
+       1fr → logo ocupa o espaço restante disponível
+       600px → nav ocupa exatamente 600px fixos */
+    gap: 100px;
+    /* Espaço de 100px entre a coluna do logo e a coluna do nav */
+    z-index: 2;
+    /* Garante que o header fique na frente de outros elementos
+       Os cards do carousel ficam atrás do header */
+}
+
+header img {
+    width: 250px;
+    /* Define a largura do logo em 250px */
+}
+
+header nav ul {
+    display: grid;
+    /* Grid dentro do nav para organizar os 3 itens do menu */
+    grid-template-columns: repeat(3, 200px);
+    /* Cria 3 colunas de 200px cada uma — uma pra cada item do menu */
+}
+
+section {
+    background-image: radial-gradient(#7f3e9e, #6d00d9);
+    /* Fundo com gradiente radial (começa no centro e vai pra borda):
+       Centro: roxo médio (#7f3e9e)
+       Borda: roxo escuro/vibrante (#6d00d9) */
+    height: 100vh;
+    /* A section ocupa 100% da altura da tela — efeito fullscreen */
+    position: relative;
+    /* Necessário para que os elementos filhos com position: absolute
+       se posicionem em relação à section e não à página inteira */
+}
+
+.list {
+    width: 70vw;
+    /* O container dos cards ocupa 70% da largura da tela */
+    height: 100%;
+    /* Ocupa 100% da altura da section pai */
+    margin: auto;
+    /* Centraliza horizontalmente na section */
+    position: relative;
+    /* Necessário para os .item com position: absolute se posicionarem aqui dentro */
+}
+
+/* ESTADO PADRÃO — item fora da tela */
+.list .item {
+    position: absolute;
+    /* Cada card é posicionado absolutamente dentro da .list
+       Todos ficam empilhados no mesmo lugar — só o .active fica visível */
+    inset: 0;
+    /* Atalho para top: 0; right: 0; bottom: 0; left: 0;
+       Faz o card ocupar todo o espaço da .list */
+    transform: translateX(100vw);
+    /* Empurra o card 100% da largura da tela pra direita — fica invisível fora da tela
+       Esse é o estado padrão: todos os cards começam aqui */
+    transition: transform 0.5s, opacity 0.5s;
+    /* Anima o movimento (transform) e o aparecimento (opacity) em 0.5 segundos
+       É isso que cria o efeito suave de entrada/saída */
+    opacity: 0;
+    /* Card começa completamente transparente */
+}
+
+.list .item::before {
+    content: '';
+    /* Obrigatório para pseudoelementos aparecerem — cria um elemento vazio */
+    position: absolute;
+    /* Posicionado dentro do .item */
+    height: 200px;
+    /* Altura da área onde a linha horizontal fica */
+    width: 100%;
+    /* Ocupa toda a largura do .item */
+    top: 50%;
+    /* Começa no meio vertical do card */
+    border-top: 1px solid #fff;
+    /* Desenha a linha branca horizontal que conecta visualmente as setas */
+}
+
+.list .item .car-img {
+    position: absolute;
+    /* Posicionado dentro do .item */
+    top: 50%;
+    /* Começa no meio vertical... */
+    transform: translateY(-50%);
+    /* ...e sobe metade do próprio tamanho — resultado: centralizado verticalmente */
+    width: 70%;
+    /* A imagem do carro ocupa 70% da largura do .item */
+}
+
+.list .item .car-img img {
+    width: 100%;
+    /* A imagem ocupa toda a largura do .car-img */
+    transform: rotate(0deg);
+    /* Estado padrão: sem rotação — quando .active, vai rodar -20deg */
+    transition: transform 0.5s 0.3s;
+    /* Anima a rotação em 0.5s com delay de 0.3s
+       O delay faz a rotação começar DEPOIS do card já ter entrado na tela */
+}
+
+.list .item .conteudo {
+    position: absolute;
+    /* Posicionado dentro do .item */
+    right: 0;
+    /* Encostado na borda direita do .item */
+    width: 55%;
+    /* Ocupa 55% da largura — reduzido de 70% pra dar espaço e não grudar na seta */
+    height: 100%;
+    /* Ocupa toda a altura do .item */
+    display: flex;
+    /* Flexbox para organizar os elementos em coluna */
+    flex-direction: column;
+    /* Empilha os elementos verticalmente (tag, título, descrição, botão) */
+    justify-content: center;
+    /* Centraliza verticalmente todo o conteúdo */
+    align-items: end;
+    /* Alinha tudo à direita (equivale a align-items: flex-end) */
+    gap: 20px;
+    /* Espaço de 20px entre cada elemento filho */
+    padding-right: 60px;
+    /* Espaço interno à direita — afasta o texto da borda e da seta */
+}
+
+.list .item .conteudo .carro-informação {
+    font-weight: bold;
+    /* Texto em negrito */
+    transform: translateX(200px);
+    /* Estado padrão: empurrado 200px pra direita (fora da área visível) */
+    opacity: 0;
+    /* Começa invisível */
+    transition: transform 0.7s 0.3s, opacity 0.7s 0.3s;
+    /* Anima em 0.7s com delay de 0.3s — primeiro elemento a entrar após o card */
+}
+
+.list .item .conteudo h2 {
+    font-family: 'League Gothic', sans-serif;
+    /* Usa a fonte League Gothic — mais condensada e impactante visualmente */
+    font-size: 8em;
+    /* 8 × 16px = 128px — título gigante, elemento principal do card */
+    line-height: 1em;
+    /* Altura da linha igual ao tamanho da fonte — remove espaço extra acima/abaixo */
+    transform: translateX(200px);
+    /* Começa empurrado 200px pra direita */
+    opacity: 0;
+    /* Começa invisível */
+    transition: transform 0.7s 0.5s, opacity 0.7s 0.5s;
+    /* Delay de 0.5s — entra depois do .carro-informação, criando efeito cascata */
+}
+
+.list .item .conteudo .descrição {
+    color: #d9d9d9;
+    /* Cinza claro — menos destaque que o título branco */
+    font-size: 12px;
+    /* Texto pequeno para não competir com o título */
+    text-align: right;
+    /* Alinha o texto à direita */
+    max-width: 400px;
+    /* Limita a largura para o texto não ficar muito esticado */
+    transform: translateX(200px);
+    /* Começa fora da tela */
+    opacity: 0;
+    /* Invisível */
+    transition: transform 0.7s 0.7s, opacity 0.7s 0.7s;
+    /* Delay de 0.7s — terceiro elemento a entrar na animação cascata */
+}
+
+.list .item .conteudo .informação {
+    border-radius: 30px;
+    /* Bordas arredondadas — formato de pílula */
+    height: 35px;
+    /* Altura do botão */
+    width: 120px;
+    /* Largura do botão */
+    text-transform: uppercase;
+    /* Texto em maiúsculas: "saiba mais" → "SAIBA MAIS" */
+    border: 2px solid #791fd3;
+    /* Borda roxa */
+    background-color: #beff1b;
+    /* Fundo verde-limão — cor de destaque do projeto */
+    color: #000;
+    /* Texto preto para contrastar com o fundo verde */
+    cursor: pointer;
+    /* Muda o cursor para mãozinha ao passar sobre o botão */
+    font-weight: bold;
+    /* Texto em negrito */
+    font-family: 'League Gothic', sans-serif;
+    /* Fonte do título também no botão — mantém consistência visual */
+    transform: translateX(200px);
+    /* Começa fora da tela */
+    opacity: 0;
+    /* Invisível */
+    transition: transform 0.7s 0.9s, opacity 0.7s 0.9s;
+    /* Delay de 0.9s — último elemento a entrar, fechando a animação cascata */
+}
+
+/* ESTADO ATIVO — item visível com animações */
+.list .item.active {
+    transform: translateX(0);
+    /* Traz o card de volta à posição original (centro da tela)
+       O CSS anima automaticamente saindo de translateX(100vw) até aqui */
+    opacity: 1;
+    /* Torna o card completamente visível */
+}
+
+.list .item.active .car-img img {
+    transform: rotate(-20deg);
+    /* Quando o card está ativo, rotaciona o carro -20 graus
+       Cria o efeito visual de carro "em movimento" ou "em exibição" */
+}
+
+.list .item.active .conteudo .carro-informação,
+.list .item.active .conteudo h2,
+.list .item.active .conteudo .descrição,
+.list .item.active .conteudo .informação {
+    transform: translateX(0);
+    /* Todos os elementos de texto voltam à posição original
+       Saem de translateX(200px) até 0 — animação de entrada da direita */
+    opacity: 1;
+    /* Todos ficam completamente visíveis
+       Cada um com seu delay definido anteriormente, criando o efeito cascata */
+}
+
+/* ARROWS */
+.arrows {
+    width: 70vw;
+    /* Mesma largura da .list — alinha as setas com as extremidades da linha branca */
+    position: absolute;
+    /* Posicionado dentro da section */
+    top: 50%;
+    /* Começa no meio vertical da section */
+    left: 50%;
+    /* Começa no centro horizontal */
+    transform: translate(-50%, -25px);
+    /* Centraliza horizontalmente e sobe 25px para ficar em cima da linha */
+    display: flex;
+    /* Flexbox para posicionar os botões */
+    justify-content: space-between;
+    /* Um botão em cada extremidade — esquerda e direita */
+}
+
+.arrows button {
+    width: 50px;
+    /* Largura do botão circular */
+    height: 50px;
+    /* Altura do botão circular */
+    border-radius: 50%;
+    /* Transforma o botão em círculo perfeito */
+    border: none;
+    /* Remove a borda padrão do botão */
+    cursor: pointer;
+    /* Cursor de mãozinha ao passar sobre o botão */
+    outline: none;
+    /* Remove o contorno azul/amarelo que o browser adiciona ao clicar no botão
+       Esse era o "borda extra" que aparecia na seta esquerda */
+}
+
+.arrows button:hover {
+    background-color: #beff1b;
+    /* Ao passar o mouse, o botão fica verde-limão
+       Mesmo destaque visual do botão "Saiba Mais" */
+}
+
+.arrows button:nth-child(1) img {
+    /* Seleciona a imagem dentro do PRIMEIRO botão (seta esquerda) */
+    transform: scale(-1);
+    /* Espelha a imagem horizontalmente — transforma a seta direita em seta esquerda
+       Assim você usa a mesma imagem para os dois botões */
+}
+
+.arrows button img {
+    width: 30px;
+    /* Tamanho da imagem da seta dentro do botão */
+    margin-top: 4px;
+    /* Pequeno ajuste vertical para centralizar visualmente a seta no círculo */
+}
+
+/* INDICATORS */
+.indicators {
+    position: absolute;
+    /* Posicionado dentro da section */
+    top: 50%;
+    /* Começa no meio vertical */
+    left: 50%;
+    /* Começa no centro horizontal */
+    transform: translateX(-50%);
+    /* Centraliza horizontalmente */
+    height: 200px;
+    /* Mesma altura do ::before — alinha com a linha branca */
+    width: 90vw;
+    /* Largo o suficiente para o número e os dots ficarem no canto esquerdo */
+    display: flex;
+    /* Flexbox para organizar número e dots */
+    flex-direction: column;
+    /* Empilha número em cima, dots embaixo */
+    justify-content: end;
+    /* Empurra tudo para o final (baixo) do container de 200px */
+    gap: 15px;
+    /* Espaço entre o número e os dots */
+}
+
+.indicators .number {
+    font-size: 5em;
+    /* 5 × 16px = 80px — número grande e impactante */
+    font-family: 'League Gothic', sans-serif;
+    /* Mesma fonte dos títulos — consistência visual */
+}
+
+.indicators ul {
+    display: flex;
+    /* Coloca os dots lado a lado horizontalmente */
+    gap: 10px;
+    /* Espaço de 10px entre cada dot */
+}
+
+.indicators ul li {
+    width: 50px;
+    /* Largura de cada dot (barra) */
+    height: 5px;
+    /* Altura fina — formato de barra, não de bolinha */
+    background-color: #beff1b;
+    /* Cor padrão: verde-limão quando o dot está inativo */
+    border-radius: 5px;
+    /* Bordas arredondadas nas extremidades da barra */
+    transition: background-color 0.5s;
+    /* Anima a mudança de cor suavemente em 0.5s
+       Quando o JS adiciona/remove .active, a cor muda com essa transição */
+}
+
+.indicators ul li.active {
+    background-color: #fff;
+    /* Dot ativo fica branco — indica qual slide está sendo exibido
+       O JS move essa classe entre os li conforme o carousel avança */
+}
